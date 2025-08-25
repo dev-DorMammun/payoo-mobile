@@ -98,13 +98,13 @@ document
           <div
             class="w-[50px] h-[50px] bg-[#0808080D] rounded-[50%] flex items-center justify-center"
           >
-            <img src="./Payoo-MFS-Resources/assets/wallet1.png" alt="" />
+            <img src="./assets/wallet1.png" alt="" />
           </div>
           <div>
             <h1 class="font-bold text-[18px]">Add Money</h1>
-            <h3 class="text-[14px]">Today at ${hours % 12}:${mins} ${
-        hours > 12 ? "PM" : "AM"
-      }<span id="time"></span></h3>
+            <h3 class="text-[14px] secondaryColor">Today at ${
+              hours % 12
+            }:${mins} ${hours > 12 ? "PM" : "AM"}<span id="time"></span></h3>
           </div>
         </div>
       </div>
@@ -156,13 +156,13 @@ document
           <div
             class="w-[50px] h-[50px] bg-[#0808080D] rounded-[50%] flex items-center justify-center"
           >
-            <img src="./Payoo-MFS-Resources/assets/send1.png" alt="" />
+            <img src="./assets/send1.png" alt="" />
           </div>
           <div>
             <h1 class="font-bold text-[18px]">Cash Out</h1>
-            <h3 class="text-[14px]">Today at ${hours % 12}:${mins} ${
-        hours > 12 ? "PM" : "AM"
-      }<span id="time"></span></h3>
+            <h3 class="text-[14px] secondaryColor">Today at ${
+              hours % 12
+            }:${mins} ${hours > 12 ? "PM" : "AM"}<span id="time"></span></h3>
           </div>
         </div>
       </div>
@@ -217,13 +217,13 @@ document
           <div
             class="w-[50px] h-[50px] bg-[#0808080D] rounded-[50%] flex items-center justify-center"
           >
-            <img src="./Payoo-MFS-Resources/assets/money1.png" alt="" />
+            <img src="./assets/money1.png" alt="" />
           </div>
           <div>
             <h1 class="font-bold text-[18px]">Transfer Money</h1>
-            <h3 class="text-[14px]">Today at ${hours % 12}:${mins} ${
-        hours > 12 ? "PM" : "AM"
-      }<span id="time"></span></h3>
+            <h3 class="text-[14px] secondaryColor">Today at ${
+              hours % 12
+            }:${mins} ${hours > 12 ? "PM" : "AM"}<span id="time"></span></h3>
           </div>
         </div>
       </div>
@@ -293,13 +293,13 @@ document
           <div
             class="w-[50px] h-[50px] bg-[#0808080D] rounded-[50%] flex items-center justify-center"
           >
-            <img src="./Payoo-MFS-Resources/assets/purse1.png" alt="" />
+            <img src="./assets/purse1.png" alt="" />
           </div>
           <div>
             <h1 class="font-bold text-[18px]">Pay Bill</h1>
-            <h3 class="text-[14px]">Today at ${hours % 12}:${mins} ${
-        hours > 12 ? "PM" : "AM"
-      }<span id="time"></span></h3>
+            <h3 class="text-[14px] secondaryColor">Today at ${
+              hours % 12
+            }:${mins} ${hours > 12 ? "PM" : "AM"}<span id="time"></span></h3>
           </div>
         </div>
       </div>
