@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payoo Mobile</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+      * {
+        font-family: "Outfit";
+      }
+      .secondaryColor {
+        color: #08080880;
+      }
+      .button {
+        gap: 10px;
+        padding: 20px 10px;
+      }
+      .button:focus > h1 {
+        color: #0874f2;
+      }
+      .button:focus {
+        background-color: #0874f20d;
+        border-color: #0874f2;
+      }
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body class="max-w-[576px] bg-[#0874F20D] h-[100vh]">
+    <nav
+      class="flex justify-between items-center px-6 pt-[44px] pb-[20px] border-b-2 border-[#0808081A] bg-white"
+    >
+      <div class="flex items-center gap-[10px]">
+        <div>
+          <img
+            src="./Payoo-MFS-Resources/assets/Group.png"
+            alt=""
+            width="50px"
+          />
+        </div>
+        <div class="text-[#08080880]">
+          <span class="font-bold text-[18px] text-black"
+            >$ <span id="balance">10000</span></span
+          ><br />
+          Available Balance
+        </div>
+      </div>
+      <div>
+        <button id="logout" class="btn secondaryColor">
+          <img
+            src="./Payoo-MFS-Resources/assets/logout.png"
+            alt=""
+            width="20px"
+          />
+          Log Out
+        </button>
+      </div>
+    </nav>
+    <section
+      class="pt-[32px] box-border bg-white rounded-[24px] rounded-t-none"
+    >
+      <div class="px-6">
+        <h1 class="text-[24px] font-bold">🔥 Welcome to Payoo!</h1>
+        <h3 class="secondaryColor">
+          Enjoy easy and convenient financial services with us. Cashout charge
+          is low and
+        </h3>
+      </div>
+      <div class="grid grid-cols-3 gap-[16.5px] mt-[24px] pb-6 px-6">
+        <button
+          id="addMoneyToggle"
+          class="button flex flex-col justify-center items-center py-[20px] border-1 border-[#0808081A] rounded-[12px] cursor-pointer"
+        >
+          <img src="./Payoo-MFS-Resources/assets/wallet1.png" alt="" />
+          <h1 class="secondaryColor font-semibold">Add Money</h1>
+        </button>
+        <button
+          id="cashOutToggle"
+          class="button flex flex-col justify-center items-center py-[20px] border-1 border-[#0808081A] rounded-[12px] cursor-pointer"
+        >
+          <img src="./Payoo-MFS-Resources/assets/send1.png" alt="" />
+          <h1 class="secondaryColor font-semibold">Cash Out</h1>
+        </button>
+        <button
+          id="transferMoneyToggle"
+          class="button flex flex-col justify-center items-center py-[20px] border-1 border-[#0808081A] rounded-[12px] cursor-pointer"
+        >
+          <img src="./Payoo-MFS-Resources/assets/money1.png" alt="" />
+          <h1 class="secondaryColor font-semibold">Transfer Money</h1>
+        </button>
+        <button
+          id="getBonusToggle"
+          class="button flex flex-col justify-center items-center py-[20px] border-1 border-[#0808081A] rounded-[12px] cursor-pointer"
+        >
+          <img src="./Payoo-MFS-Resources/assets/bonus1.png" alt="" />
+          <h1 class="secondaryColor font-semibold">Get Bonus</h1>
+        </button>
+        <button
+          id="payBillToggle"
+          class="button flex flex-col justify-center items-center py-[20px] border-1 border-[#0808081A] rounded-[12px] cursor-pointer"
+        >
+          <img src="./Payoo-MFS-Resources/assets/purse1.png" alt="" />
+          <h1 class="secondaryColor font-semibold">Pay Bill</h1>
+        </button>
+        <button
+          id="transactionsToggle"
+          class="button flex flex-col justify-center items-center py-[20px] border-1 border-[#0808081A] rounded-[12px] cursor-pointer"
+        >
+          <img src="./Payoo-MFS-Resources/assets/transaction1.png" alt="" />
+          <h1 class="secondaryColor font-semibold">Transactions</h1>
+        </button>
+      </div>
+    </section>
+    <section id="addMoneySection" class="px-6 pt-[20px] hidden section">
+      <h1 class="font-bold text-[18px]">Add Money</h1>
+      <form
+        action=""
+        class="mt-4 p-6 bg-white rounded-[24px] flex flex-col gap-4"
+      >
+        <div>
+          <label for="bankAddMoney" class="mb-[10px]">Select a Bank</label>
+          <select
+            id="bankAddMoney"
+            class="select w-full rounded-[32px] border-none outfit mt-3 bg-[#f4f5f7]"
+          >
+            <option disabled selected>Select a Bank</option>
+            <option>Sonali Bank Ltd</option>
+            <option>NCC Bank PLC</option>
+            <option>Dutch Bangla Bank Ltd</option></select
+          ><br />
+        </div>
+        <div>
+          <label for="mobileNumberAddMoney">Bank Account Number</label><br />
+          <input
+            type="text"
+            id="mobileNumberAddMoney"
+            placeholder="Enter 11 Digit Bank Account Number"
+            class="input bg-[#f4f5f7] rounded-[32px] mt-3 border-none outfit w-full"
+          />
+        </div>
+
+        <div>
+          <label for="amountToAddMoney">Amount to Add</label><br />
+          <input
+            type="text"
+            id="amountToAddMoney"
+            placeholder="Enter Amount"
+            class="input bg-[#f4f5f7] rounded-[32px] mt-3 border-none outfit w-full"
+          />
+        </div>
+
+        <div>
+          <label for="pinNumberAddMoney">PIN</label><br />
+          <input
+            type="text"
+            id="pinNumberAddMoney"
+            placeholder="Enter 4 Digit PIN Number"
+            class="input bg-[#f4f5f7] rounded-[32px] mt-3 border-none outfit w-full"
+          />
+        </div>
+        <button
+          id="addMoneyBtn"
+          type="button"
+          class="btn outfit btn-primary bg-[#0874f2] border-none w-full rounded-[32px] mt-4"
+        >
+          Add Money
+        </button>
+      </form>
+    </section>
+    <section id="cashOutSection" class="px-6 pt-[20px] hidden section">
+      <h1 class="font-bold text-[18px]">Cash Out</h1>
+      <form
+        action=""
+        class="mt-4 p-6 bg-white rounded-[24px] flex flex-col gap-4"
+      >
+        <div>
+          <label for="mobileNumberCashOut">Agent Number</label><br />
+          <input
+            type="text"
+            id="mobileNumberCashOut"
+            placeholder="Enter 11 Digit Agent Number"
+            class="input bg-[#f4f5f7] rounded-[32px] mt-3 border-none outfit w-full"
+          />
+        </div>
+
+        <div>
+          <label for="amountToCashOut">Amount to Cash Out</label><br />
+          <input
+            type="text"
+            id="amountToCashOut"
+            placeholder="Enter Amount"
+            class="input bg-[#f4f5f7] rounded-[32px] mt-3 border-none outfit w-full"
+          />
+        </div>
+
+        <div>
+          <label for="pinNumberCashOut">PIN</label><br />
+          <input
+            type="text"
+            id="pinNumberCashOut"
+            placeholder="Enter 4 Digit PIN Number"
+            class="input bg-[#f4f5f7] rounded-[32px] mt-3 border-none outfit w-full"
+          />
+        </div>
+        <button
+          id="cashOutBtn"
+          type="button"
+          class="btn outfit btn-primary bg-[#0874f2] border-none w-full rounded-[32px] mt-4"
+        >
+          Cash Out
+        </button>
+      </form>
+    </section>
+    <section id="transferMoneySection" class="px-6 pt-[20px] hidden section">
+      <h1 class="font-bold text-[18px]">Transfer Money</h1>
+      <form
+        action=""
+        class="mt-4 p-6 bg-white rounded-[24px] flex flex-col gap-4"
+      >
+        <div>
+          <label for="mobileNumberTransferMoney">User Account Number</label
+          ><br />
+          <input
+            type="text"
+            id="mobileNumberTransferMoney"
+            placeholder="Enter 11 Digit User Number"
+            class="input bg-[#f4f5f7] rounded-[32px] mt-3 border-none outfit w-full"
+          />
+        </div>
+
+        <div>
+          <label for="amountToSend">Amount to Send</label><br />
+          <input
+            type="text"
+            id="amountToSend"
+            placeholder="Enter Amount"
+            class="input bg-[#f4f5f7] rounded-[32px] mt-3 border-none outfit w-full"
+          />
+        </div>
+
+        <div>
+          <label for="pinNumberTransferMoney">PIN</label><br />
+          <input
+            type="text"
+            id="pinNumberTransferMoney"
+            placeholder="Enter 4 Digit PIN Number"
+            class="input bg-[#f4f5f7] rounded-[32px] mt-3 border-none outfit w-full"
+          />
+        </div>
+        <button
+          id="transferMoneyBtn"
+          type="button"
+          class="btn outfit btn-primary bg-[#0874f2] border-none w-full rounded-[32px] mt-4"
+        >
+          Transfer Money
+        </button>
+      </form>
+    </section>
+    <section id="getBonusSection" class="px-6 pt-[20px] hidden section">
+      <h1 class="font-bold text-[18px]">Get Bonus</h1>
+      <form
+        action=""
+        class="mt-4 p-6 bg-white rounded-[24px] flex flex-col gap-4"
+      >
+        <div>
+          <label for="getBonusCoupon">Enter Discount Coupon</label><br />
+          <input
+            type="text"
+            id="getBonusCoupon"
+            placeholder="Enter Your Bonus Coupon"
+            class="input bg-[#f4f5f7] rounded-[32px] mt-3 border-none outfit w-full"
+          />
+        </div>
+
+        <button
+          id="getBonusBtn"
+          type="button"
+          class="btn outfit btn-primary bg-[#0874f2] border-none w-full rounded-[32px] mt-4"
+        >
+          Get Bonus
+        </button>
+      </form>
+    </section>
+    <section id="payBillSection" class="px-6 pt-[20px] hidden section">
+      <h1 class="font-bold text-[18px]">Pay Bill</h1>
+      <form
+        action=""
+        class="mt-4 p-6 bg-white rounded-[24px] flex flex-col gap-4"
+      >
+        <div>
+          <label for="bankPayBill" class="mb-[10px]">Select a Bank</label>
+          <select
+            id="bankPayBill"
+            class="select w-full rounded-[32px] border-none outfit mt-3 bg-[#f4f5f7]"
+          >
+            <option disabled selected>Select a Bank</option>
+            <option>Sonali Bank Ltd</option>
+            <option>NCC Bank PLC</option>
+            <option>Dutch Bangla Bank Ltd</option></select
+          ><br />
+        </div>
+        <div>
+          <label for="mobileNumberPayBill">Biller Account Number</label><br />
+          <input
+            type="text"
+            id="mobileNumberPayBill"
+            placeholder="Enter 11 Digit Biller Account Number"
+            class="input bg-[#f4f5f7] rounded-[32px] mt-3 border-none outfit w-full"
+          />
+        </div>
+
+        <div>
+          <label for="amountToPayBill">Amount to Pay</label><br />
+          <input
+            type="text"
+            id="amountToPayBill"
+            placeholder="Enter Amount"
+            class="input bg-[#f4f5f7] rounded-[32px] mt-3 border-none outfit w-full"
+          />
+        </div>
+
+        <div>
+          <label for="pinNumberPayBill">PIN</label><br />
+          <input
+            type="text"
+            id="pinNumberPayBill"
+            placeholder="Enter 4 Digit PIN Number"
+            class="input bg-[#f4f5f7] rounded-[32px] mt-3 border-none outfit w-full"
+          />
+        </div>
+        <button
+          id="payBillBtn"
+          type="button"
+          class="btn outfit btn-primary bg-[#0874f2] border-none w-full rounded-[32px] mt-4"
+        >
+          Pay Bill
+        </button>
+      </form>
+    </section>
+    <section id="transactionsSection" class="px-6 pt-[20px] section"></section>
+
+    <script src="main.js"></script>
+  </body>
+</html>
