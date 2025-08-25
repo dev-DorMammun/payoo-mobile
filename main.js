@@ -8,7 +8,7 @@ const coupon = "mamunLovesYou";
 // logout functionality
 
 document.getElementById("logout").addEventListener("click", function (event) {
-  window.location.href = "./login.html";
+  window.location.href = "./index.html";
 });
 
 // navigating between sections
