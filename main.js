@@ -66,6 +66,34 @@ document
 
 // add money section functionality
 
+function createTransaction(string) {
+  const date = new Date();
+  const hours = date.getHours();
+  const mins = date.getMinutes();
+
+  const transactionsSection = document.getElementById("transactionsSection");
+  const div = document.createElement("div");
+  div.innerHTML = `
+    <div class="bg-white p-5 rounded-[15px] border-2 border-[#0808080D] mb-3">
+        <div class="flex gap-3">
+          <div
+            class="w-[50px] h-[50px] bg-[#0808080D] rounded-[50%] flex items-center justify-center"
+          >
+            <img src="./assets/wallet1.png" alt="" />
+          </div>
+          <div>
+            <h1 class="font-bold text-[18px]">${string}</h1>
+            <h3 class="text-[14px] secondaryColor">Today at ${
+              hours % 12
+            }:${mins} ${hours > 12 ? "PM" : "AM"}<span id="time"></span></h3>
+          </div>
+        </div>
+      </div>
+    `;
+
+  transactionsSection.appendChild(div);
+}
+
 document
   .getElementById("addMoneyBtn")
   .addEventListener("click", function (event) {
@@ -84,33 +112,7 @@ document
       const newBalance = Number(amount) + Number(balance);
       document.getElementById("balance").innerText = newBalance;
 
-      const date = new Date();
-      const hours = date.getHours();
-      const mins = date.getMinutes();
-
-      const transactionsSection = document.getElementById(
-        "transactionsSection"
-      );
-      const div = document.createElement("div");
-      div.innerHTML = `
-    <div class="bg-white p-5 rounded-[15px] border-2 border-[#0808080D] mb-3">
-        <div class="flex gap-3">
-          <div
-            class="w-[50px] h-[50px] bg-[#0808080D] rounded-[50%] flex items-center justify-center"
-          >
-            <img src="./assets/wallet1.png" alt="" />
-          </div>
-          <div>
-            <h1 class="font-bold text-[18px]">Add Money</h1>
-            <h3 class="text-[14px] secondaryColor">Today at ${
-              hours % 12
-            }:${mins} ${hours > 12 ? "PM" : "AM"}<span id="time"></span></h3>
-          </div>
-        </div>
-      </div>
-    `;
-
-      transactionsSection.appendChild(div);
+      createTransaction("Add Money");
     } else if (mobileNumber !== number) {
       alert("Provide Your Phone Number");
     } else if (bankSelected !== bank) {
@@ -142,33 +144,7 @@ document
       const newBalance = Number(balance) - Number(amountToCashOut);
       document.getElementById("balance").innerText = newBalance;
 
-      const date = new Date();
-      const hours = date.getHours();
-      const mins = date.getMinutes();
-
-      const transactionsSection = document.getElementById(
-        "transactionsSection"
-      );
-      const div = document.createElement("div");
-      div.innerHTML = `
-    <div class="bg-white p-5 rounded-[15px] border-2 border-[#0808080D] mb-3">
-        <div class="flex gap-3">
-          <div
-            class="w-[50px] h-[50px] bg-[#0808080D] rounded-[50%] flex items-center justify-center"
-          >
-            <img src="./assets/send1.png" alt="" />
-          </div>
-          <div>
-            <h1 class="font-bold text-[18px]">Cash Out</h1>
-            <h3 class="text-[14px] secondaryColor">Today at ${
-              hours % 12
-            }:${mins} ${hours > 12 ? "PM" : "AM"}<span id="time"></span></h3>
-          </div>
-        </div>
-      </div>
-    `;
-
-      transactionsSection.appendChild(div);
+      createTransaction("Cash Out");
     } else if (Number(amountToCashOut) > Number(balance)) {
       alert("Balance Too Low!");
     } else if (mobileNumberCashOut.length !== 11) {
@@ -203,33 +179,7 @@ document
       const newBalance = Number(balance) - Number(amountToSend);
       document.getElementById("balance").innerText = newBalance;
 
-      const date = new Date();
-      const hours = date.getHours();
-      const mins = date.getMinutes();
-
-      const transactionsSection = document.getElementById(
-        "transactionsSection"
-      );
-      const div = document.createElement("div");
-      div.innerHTML = `
-    <div class="bg-white p-5 rounded-[15px] border-2 border-[#0808080D] mb-3">
-        <div class="flex gap-3">
-          <div
-            class="w-[50px] h-[50px] bg-[#0808080D] rounded-[50%] flex items-center justify-center"
-          >
-            <img src="./assets/money1.png" alt="" />
-          </div>
-          <div>
-            <h1 class="font-bold text-[18px]">Transfer Money</h1>
-            <h3 class="text-[14px] secondaryColor">Today at ${
-              hours % 12
-            }:${mins} ${hours > 12 ? "PM" : "AM"}<span id="time"></span></h3>
-          </div>
-        </div>
-      </div>
-    `;
-
-      transactionsSection.appendChild(div);
+      createTransaction("Transfer Money");
     } else if (Number(amountToSend) > Number(balance)) {
       alert("Balance Too Low!");
     } else if (mobileNumberTransferMoney.length !== 11) {
@@ -279,33 +229,7 @@ document
       const newBalance = Number(balance) - Number(amountToPayBill);
       document.getElementById("balance").innerText = newBalance;
 
-      const date = new Date();
-      const hours = date.getHours();
-      const mins = date.getMinutes();
-
-      const transactionsSection = document.getElementById(
-        "transactionsSection"
-      );
-      const div = document.createElement("div");
-      div.innerHTML = `
-    <div class="bg-white p-5 rounded-[15px] border-2 border-[#0808080D] mb-3">
-        <div class="flex gap-3">
-          <div
-            class="w-[50px] h-[50px] bg-[#0808080D] rounded-[50%] flex items-center justify-center"
-          >
-            <img src="./assets/purse1.png" alt="" />
-          </div>
-          <div>
-            <h1 class="font-bold text-[18px]">Pay Bill</h1>
-            <h3 class="text-[14px] secondaryColor">Today at ${
-              hours % 12
-            }:${mins} ${hours > 12 ? "PM" : "AM"}<span id="time"></span></h3>
-          </div>
-        </div>
-      </div>
-    `;
-
-      transactionsSection.appendChild(div);
+      createTransaction("Pay Bill");
     } else if (Number(amountToPayBill) > Number(balance)) {
       alert("Balance Too Low!");
     } else if (mobileNumberPayBill.length !== 11) {
